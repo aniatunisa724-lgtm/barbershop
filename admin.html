@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D18">
+
+    <title>Admin Dashboard - Barbershop</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* DASHBOARD */
+        #dashboard {
+            padding: 35px 0;
+        }
+
+        #dashboard h2 {
+            margin-bottom: 25px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .stat-card {
+            background: #111827;
+            border: 1px solid #26364f;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: left;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: Arial, sans-serif;
+            width: 100%;
+        }
+
+        .stat-card:hover {
+            border-color: #2878ff;
+            background: #17243a;
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+
+        .stat-card p {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2878ff;
+        }
+
+        .stat-card:focus-visible {
+            outline: 2px solid #2878ff;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 450px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <h2>BARBERSHOP</h2>
+        <span>by aniicantekk</span>
+    </div>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#riwayat">Riwayat</a>
+        <a href="#ulasan">Rating</a>
+        <a href="#" onclick="logoutAdmin()">Logout</a>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <!-- JUDUL -->
+    <section class="judul-layanan">
+        <span class="tagline">ADMIN PANEL</span>
+        <h1>ADMIN <span>DASHBOARD</span></h1>
+        <p>Selamat datang di halaman pengelolaan Barbershop.</p>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+
+        <h2>Ringkasan Booking</h2>
+
+        <div class="dashboard-cards">
+
+            <button class="stat-card" onclick="filterBooking('Semua')">
+                <h3>Total Booking</h3>
+                <p id="totalBooking">0</p>
+            </button>
+
+            <button class="stat-card" onclick="filterBooking('Menunggu')">
+                <h3>Menunggu</h3>
+                <p id="menungguBooking">0</p>
+            </button>
+
+            <button class="stat-card" onclick="filterBooking('Diproses')">
+                <h3>Diproses</h3>
+                <p id="diprosesBooking">0</p>
+            </button>
+
+            <button class="stat-card" onclick="filterBooking('Selesai')">
+                <h3>Selesai</h3>
+                <p id="selesaiBooking">0</p>
+            </button>
+
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- RIWAYAT BOOKING -->
+    <section id="riwayat">
+
+        <h2>Riwayat Booking</h2>
+        <p>Daftar seluruh pemesanan pelanggan.</p>
+
+        <div class="admin-search">
+            <input
+                type="text"
+                id="cariBooking"
+                placeholder="Cari nama pelanggan..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Nomor HP</th>
+                        <th>Layanan</th>
+                        <th>Barber</th>
+                        <th>Tanggal</th>
+                        <th>Jam</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="daftarBooking">
+                    <tr>
+                        <td colspan="8">Belum ada booking</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <hr>
+
+    <!-- RATING DAN ULASAN -->
+    <section id="ulasan">
+
+        <h2>Rating & Ulasan Pelanggan</h2>
+        <p>Penilaian dan komentar dari pelanggan.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Rating</th>
+                        <th>Ulasan</th>
+                        <th>Tanggal</th>
+                    </tr>
+                </thead>
+
+                <tbody id="daftarUlasan">
+                    <tr>
+                        <td colspan="4">Belum ada ulasan</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Barbershop by aniicantekk</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+    // LOGOUT ADMIN
+    function logoutAdmin() {
+        if (confirm("Yakin ingin logout?")) {
+            localStorage.removeItem("roleLogin");
+            window.location.href = "login.html";
+        }
+    }
+
+    // DASHBOARD BOOKING
+    function updateDashboard() {
+
+        const dataBooking = JSON.parse(
+            localStorage.getItem("dataBooking")
+        ) || [];
+
+        document.getElementById("totalBooking").textContent =
+            dataBooking.length;
+
+        document.getElementById("menungguBooking").textContent =
+            dataBooking.filter(item =>
+                !item.status || item.status === "Menunggu"
+            ).length;
+
+        document.getElementById("diprosesBooking").textContent =
+            dataBooking.filter(item =>
+                item.status === "Diproses"
+            ).length;
+
+        document.getElementById("selesaiBooking").textContent =
+            dataBooking.filter(item =>
+                item.status === "Selesai"
+            ).length;
+    }
+
+    // MENAMPILKAN ULASAN
+    function tampilkanUlasan() {
+
+        const daftarUlasan = document.getElementById("daftarUlasan");
+
+        const dataUlasan = JSON.parse(
+            localStorage.getItem("dataUlasan")
+        ) || [];
+
+        daftarUlasan.innerHTML = "";
+
+        if (dataUlasan.length === 0) {
+            daftarUlasan.innerHTML =
+                '<tr><td colspan="4">Belum ada ulasan</td></tr>';
+            return;
+        }
+
+        dataUlasan.forEach(function(item) {
+
+            const baris = document.createElement("tr");
+
+            const data = [
+                item.nama || "-",
+                "⭐".repeat(
+                    Math.min(5, Math.max(0, Number(item.rating) || 0))
+                ),
+                item.ulasan || "-",
+                item.tanggal || "-"
+            ];
+
+            data.forEach(function(teks) {
+                const kolom = document.createElement("td");
+                kolom.textContent = teks;
+                baris.appendChild(kolom);
+            });
+
+            daftarUlasan.appendChild(baris);
+        });
+    }
+
+    // PERBARUI DASHBOARD SAAT STATUS BERUBAH
+    document.getElementById("daftarBooking").addEventListener(
+        "change",
+        updateDashboard
+    );
+
+    updateDashboard();
+    tampilkanUlasan();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D18">
+
+    <title>Booking - Barbershop by aniicantekk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h2>BARBERSHOP</h2>
+        <span>by aniicantekk</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="booking.html" class="active">Booking</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="judul-layanan">
+        <span class="tagline">ONLINE BOOKING</span>
+
+        <h1>BOOK YOUR <span>APPOINTMENT</span></h1>
+
+        <p>
+            Silakan isi formulir berikut untuk
+            menentukan jadwal potong rambut kamu.
+        </p>
+    </section>
+
+    <section class="booking-container">
+
+        <form id="bookingForm">
+
+            <label>Nama Pelanggan</label>
+            <input
+                type="text"
+                id="nama"
+                placeholder="Masukkan nama lengkap"
+                required
+            >
+
+            <label>Nomor HP</label>
+            <input
+                type="tel"
+                id="nomor"
+                placeholder="Masukkan nomor HP"
+                required
+            >
+
+            <label>Pilih Layanan</label>
+            <select id="layanan" required>
+                <option value="">Pilih layanan</option>
+                <option value="Classic Haircut">Classic Haircut - Rp25.000</option>
+                <option value="Modern Haircut">Modern Haircut - Rp35.000</option>
+                <option value="Haircut + Wash">Haircut + Wash - Rp45.000</option>
+                <option value="Hair Styling">Hair Styling - Rp20.000</option>
+                <option value="Beard Trim">Beard Trim - Rp20.000</option>
+                <option value="Hair Coloring">Hair Coloring - Rp75.000</option>
+            </select>
+
+            <label>Pilih Barber</label>
+            <select id="barber" required>
+                <option value="">Pilih barber</option>
+                <option value="Andi">Andi</option>
+                <option value="Budi">Budi</option>
+                <option value="Rizky">Rizky</option>
+            </select>
+
+            <label>Tanggal Booking</label>
+            <input
+                type="date"
+                id="tanggal"
+                required
+            >
+
+            <label>Jam Booking</label>
+            <select id="jam" required>
+                <option value="">Pilih jam</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+            </select>
+
+            <button type="submit" class="btn">
+                Konfirmasi Booking
+            </button>
+
+        </form>
+
+    </section>
+
+<!-- RATING DAN ULASAN -->
+<section class="booking-container" id="rating">
+
+    <div class="judul-layanan">
+        <span class="tagline">CUSTOMER REVIEW</span>
+        <h2>BERIKAN <span>PENILAIANMU</span></h2>
+        <p>Ceritakan pengalaman kamu menggunakan layanan kami.</p>
+    </div>
+
+    <form id="ratingForm">
+
+        <label>Nama Pelanggan</label>
+        <input
+            type="text"
+            id="namaRating"
+            placeholder="Masukkan nama kamu"
+            required
+        >
+
+        <label>Rating</label>
+        <select id="nilaiRating" required>
+            <option value="">Pilih rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ - Sangat Puas</option>
+            <option value="4">⭐⭐⭐⭐ - Puas</option>
+            <option value="3">⭐⭐⭐ - Cukup</option>
+            <option value="2">⭐⭐ - Kurang</option>
+            <option value="1">⭐ - Tidak Puas</option>
+        </select>
+
+        <label>Ulasan</label>
+        <textarea
+            id="ulasanRating"
+            placeholder="Tulis pengalaman kamu..."
+            rows="4"
+            required
+        ></textarea>
+
+        <button type="submit" class="btn">
+            Kirim Ulasan
+        </button>
+
+    </form>
+
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Barbershop by aniicantekk</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

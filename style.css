@@ -1,0 +1,637 @@
+
+/* =================================
+   PENGATURAN DASAR
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080D18;
+    color: white;
+    min-height: 100vh;
+}
+
+:root {
+    --biru: #2583ff;
+    --biru-gelap: #1264d8;
+    --hitam: #080D18;
+    --navy: #111d32;
+    --putih: #ffffff;
+}
+
+
+/* =================================
+   HEADER DAN NAVIGASI
+================================= */
+
+header {
+    background: #080D18;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #1b2d48;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo h2 {
+    color: white;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--biru);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    text-transform: lowercase;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--biru);
+}
+
+
+/* =================================
+   TOMBOL
+================================= */
+
+.btn {
+    display: inline-block;
+    background: var(--biru);
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    color: var(--biru);
+}
+
+.btn-outline {
+    display: inline-block;
+    border: 1px solid var(--biru);
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: var(--biru);
+}
+
+
+/* =================================
+   HALAMAN BERANDA
+================================= */
+
+.hero {
+    min-height: 550px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, #080D18, #111d32);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tagline {
+    color: var(--biru);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span,
+.judul-layanan h1 span {
+    color: var(--biru);
+}
+
+.hero p {
+    max-width: 500px;
+    line-height: 1.8;
+    color: #c2cbd9;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* =================================
+   TENTANG KAMI
+================================= */
+
+.tentang {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.tentang h2 {
+    color: var(--biru);
+    margin: 15px 0;
+    font-size: 30px;
+}
+
+.tentang p {
+    line-height: 1.8;
+    max-width: 700px;
+    margin: auto;
+    color: #c2cbd9;
+}
+
+
+/* =================================
+   KEUNGGULAN
+================================= */
+
+.keunggulan {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 40px 8% 70px;
+}
+
+.fitur {
+    background: var(--navy);
+    border: 1px solid #233958;
+    padding: 30px;
+    border-radius: 12px;
+    width: 280px;
+    transition: 0.3s;
+}
+
+.fitur:hover {
+    transform: translateY(-5px);
+    border-color: var(--biru);
+}
+
+.fitur h3 {
+    color: var(--biru);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.fitur h4 {
+    margin-bottom: 10px;
+}
+
+.fitur p {
+    color: #b8c4d6;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   JUDUL HALAMAN
+================================= */
+
+.judul-layanan {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.judul-layanan h1 {
+    font-size: 35px;
+    margin: 18px 0;
+}
+
+.judul-layanan p {
+    color: #b8c4d6;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   HALAMAN LAYANAN
+================================= */
+
+.layanan-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 30px 8% 80px;
+}
+
+.layanan-card {
+    background: var(--navy);
+    color: white;
+    padding: 30px 25px;
+    width: 280px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #233958;
+    transition: 0.3s;
+}
+
+.layanan-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--biru);
+}
+
+.layanan-icon {
+    font-size: 40px;
+    color: var(--biru);
+    margin-bottom: 20px;
+}
+
+.layanan-card h2 {
+    margin-bottom: 15px;
+}
+
+.layanan-card p {
+    color: #b8c4d6;
+    line-height: 1.7;
+    min-height: 55px;
+}
+
+.layanan-card h3 {
+    color: var(--biru);
+    font-size: 24px;
+    margin: 22px 0;
+}
+
+
+/* =================================
+   HALAMAN BOOKING
+================================= */
+
+.booking-container {
+    max-width: 650px;
+    margin: 20px auto 70px;
+    padding: 35px;
+    background: var(--navy);
+    border: 1px solid #233958;
+    border-radius: 12px;
+}
+
+.booking-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: white;
+}
+
+.booking-container input,
+.booking-container select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    background: #080D18;
+    color: white;
+    border: 1px solid #344968;
+    border-radius: 6px;
+    outline: none;
+}
+
+.booking-container input:focus,
+.booking-container select:focus {
+    border-color: var(--biru);
+}
+
+.booking-container button {
+    width: 100%;
+    background: var(--biru);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.booking-container button:hover {
+    background: var(--biru-gelap);
+}
+
+
+/* =================================
+   HALAMAN ADMIN
+================================= */
+
+.admin-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto 70px;
+}
+
+.admin-search {
+    margin-bottom: 20px;
+}
+
+.admin-search input {
+    width: 100%;
+    max-width: 350px;
+    padding: 13px;
+    border-radius: 6px;
+    border: 1px solid #344968;
+    background: var(--navy);
+    color: white;
+    outline: none;
+}
+
+.admin-search input:focus {
+    border-color: var(--biru);
+}
+
+.table-container {
+    overflow-x: auto;
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    color: white;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #344968;
+    text-align: center;
+}
+
+th {
+    background: var(--biru-gelap);
+    color: white;
+}
+
+td button {
+    background: var(--biru);
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    margin: 3px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+td button:hover {
+    background: white;
+    color: var(--biru);
+}
+
+td select {
+    background: #080D18;
+    color: white;
+    border: 1px solid var(--biru);
+    padding: 7px;
+    border-radius: 5px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    background: #050912;
+    text-align: center;
+    padding: 22px;
+    color: #8e9bb0;
+    border-top: 1px solid #1b2d48;
+}
+
+
+/* =================================
+   RESPONSIVE HP
+================================= */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .judul-layanan h1 {
+        font-size: 27px;
+    }
+
+    .booking-container {
+        margin: 20px 15px 50px;
+        padding: 22px;
+    }
+
+    .layanan-card {
+        width: 100%;
+    }
+
+    .admin-container {
+        width: 95%;
+    }
+
+}
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080D18;
+    color: white;
+}
+
+.admin-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #4A90E2;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.admin-link:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+#dashboard,
+#riwayat,
+#ulasan {
+    margin: 40px 0;
+    scroll-margin-top: 30px;
+}
+
+#dashboard h2,
+#riwayat h2,
+#ulasan h2 {
+    margin-bottom: 20px;
+    color: white;
+}
+
+#dashboard .fitur {
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+    background: #111c30;
+    border: 1px solid #263b5c;
+    border-radius: 12px;
+    padding: 25px 15px;
+}
+
+#dashboard .fitur h3 {
+    color: #4A90E2;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+#dashboard .fitur h4 {
+    color: white;
+}
+
+.admin-container hr {
+    border: 0;
+    border-top: 1px solid #263b5c;
+    margin: 35px 0;
+}
+
+#rating {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+#rating textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #263b5c;
+    background: #111c30;
+    color: white;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+#rating textarea::placeholder {
+    color: #aaa;
+}
+.stat-card {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6;
+}
+.dashboard-section {
+    padding: 40px 6%;
+}
+
+.dashboard-section h2 {
+    margin-bottom: 25px;
+    color: white;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: #111827;
+    border: 1px solid #26364f;
+    border-radius: 12px;
+    padding: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    border-color: #2878ff;
+    transform: translateY(-5px);
+    background: #17243a;
+}
+
+.stat-card h3 {
+    color: #b8c5d9;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: #2878ff;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
